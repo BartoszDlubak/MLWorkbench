@@ -17,9 +17,16 @@ def split_and_norm(X, y, cfg):
     )
     normaliser = Normaliser(
         feautre_norms=normaliser_cfg['features'],
-        labels=normaliser_cfg['labels']
+        label_norms=normaliser_cfg['labels']
     )
     
     d = datasplitter.split(X, y)
+    folds = d['train']
+    for i in range(len(folds)):
+        X_train, X_valid, y_train, y_valid = folds[i]
+        X_train = normaliser.transform_features(X_train)
+        X_valid = normaliser.transform_features(X_valid)
+        folds[i] = X_train, X_valid, y_train, y_valid
+     
     return d
     

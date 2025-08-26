@@ -1,9 +1,9 @@
 from .torch_trainer import TorchTrainer
 
 
-def build_trainer(cfg):
-    train_type = cfg['train']['type'].lower()
-    train_cfg = cfg['train']
+def build_trainer(train_cfg):
+    train_type = train_cfg['type'].lower()
+
 
     if train_type == 'torch':
         return TorchTrainer(

@@ -1,10 +1,10 @@
 import torch
-import tqdm
+from tqdm import tqdm
 
 class TorchTrainer():
     def __init__(self, lr, weight_decay, device=None, epochs=10, save_freq =5,save_path="runs/checkpoint.pt"):
-        self.lr = lr,
-        self.weight_decay = weight_decay,
+        self.lr = lr
+        self.weight_decay = weight_decay
         self.loss_fn = torch.nn.MSELoss()
         self.device = device
         self.epochs = epochs
@@ -12,22 +12,24 @@ class TorchTrainer():
         self.save_freq = save_freq
         
     def train(self, model, train_loader, valid_loader, callbacks=None):
-        tqdm_train = tqdm(train_loader, desc=f"Epoch {1:02d} [Train]", leave=False)
-        tqdm_valid = tqdm(valid_loader, desc=f"Epoch {1:02d} [Train]", leave=False)
         optimizer = get_optimizer(model, self.lr, self.weight_decay)
         scheduler =  get_scheduler(optimizer, self.epochs)
         train_losses = []; valid_losses = []
         for epoch in range(1, self.epochs+1):
-            train_loss = train_base(model, tqdm_train, self.loss_fn, self.optimizer)
+            tqdm_train = tqdm(train_loader, desc=f"Epoch {epoch:02d} [Train]", leave=True)
+            train_loss = train_base(model, tqdm_train, self.loss_fn, optimizer)
+            
+            tqdm_valid = tqdm(valid_loader, desc=f"Epoch {epoch:02d} [Valid]", leave=True)
             valid_loss = eval_base(model, tqdm_valid, self.loss_fn)
+            
             if scheduler:
                 scheduler.step()
             if epoch % self.save_freq:
                 torch.save(model.state_dict(), self.save_path)
-            
-            for cb in callbacks:
-                cb.on_epoch_end(epoch, train_loss, valid_loss)
-            
+            if callbacks:
+                for cb in callbacks:
+                    cb.on_epoch_end(epoch, train_loss, valid_loss)
+                
             train_losses.append(train_loss)
             valid_losses.append(valid_loss)
         torch.save(model.state_dict(), self.save_path) 
@@ -52,7 +54,7 @@ def train_base(model, tqdm_loader, criterion, optimizer):
         optimizer.step()
         batch_loss = loss.item()
         total_loss += (batch_loss * batch_size)
-        tqdm_loader.set_postfix(loss=batch_loss)
+        tqdm_loader.set_postfix(loss=total_loss / ((i+1) * batch_size))
     return total_loss / len(tqdm_loader)
 
     
@@ -67,7 +69,7 @@ def eval_base(model, tqdm_loader, criterion):
             loss = criterion(pred, y)
             batch_loss = loss.item()
             total_loss += (batch_loss * batch_size)
-            tqdm_loader.set_postfix(loss=batch_loss)
+            tqdm_loader.set_postfix(loss=total_loss / ((i+1) * batch_size))
             
     return total_loss / len(tqdm_loader)
 

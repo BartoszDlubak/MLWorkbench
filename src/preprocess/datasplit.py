@@ -20,7 +20,7 @@ class DataSplitter():
         assert isinstance(self.folds, int), f' The input: \'folds\' must be an integer.'
         assert isinstance(self.folds_used, int), f' The input: \'folds_used\' must be an integer.'
         
-        if (self.split_ratio < 0 | self.split_ratio > 1):
+        if ((self.split_ratio < 0) | (self.split_ratio > 1)):
             raise ValueError(' The input: \'split_ratio\' must be > 0 and < 1.')
         if (self.folds_used > self.folds): 
             raise ValueError('The number of folds used must be smaller than the number of folds')
@@ -28,7 +28,7 @@ class DataSplitter():
     def split(self, X: pd.DataFrame, y: np.ndarray) -> tuple: 
         
         test_frac = 1 - self.split_ratio
-        X_train, y_train, X_test, y_test = train_test_split(X, y, test_size=test_frac, random_state=self.seed, shuffle=True)
+        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_frac, random_state=self.seed, shuffle=True)
         folds = self._cv_split(X_train, y_train)
         d = {
             self.output_train_key: folds,
@@ -40,7 +40,7 @@ class DataSplitter():
         kf = KFold(n_splits=self.folds, shuffle=True, random_state=self.seed)
         folds = []
         for i, indices in enumerate(kf.split(X)): #kf.split() return the indices for each fold
-            if i > self.folds_used:
+            if i >= self.folds_used:
                 break
             train_idx, val_idx = indices
             folds.append(

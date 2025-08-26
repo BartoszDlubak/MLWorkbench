@@ -1,9 +1,8 @@
 
 from .torch_wrapper import TorchDataWrapper
 
-def build_data_wrapper(cfg):
-    wrapper_type = cfg['wrapper']['type'].lower()
-    wrapper_cfg = cfg['wrapper']
+def build_data_wrapper(wrapper_cfg):
+    wrapper_type = wrapper_cfg['type'].lower()
 
     if wrapper_type == 'torch':
         return TorchDataWrapper(

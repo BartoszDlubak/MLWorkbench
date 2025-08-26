@@ -8,10 +8,10 @@ class Dataset(Dataset):
         self.labels = torch.tensor(y, dtype=torch.float32)
         
     def __len__(self):
-        pass
+        return len(self.labels)
 
     def __getitem__(self, idx):
-        pass
+        return self.features[idx], self.labels[idx]
     
 
 class TorchDataWrapper():

@@ -1,16 +1,14 @@
 from .mlp import MLP
 # add more as needed
 
-def build_model(cfg):
-    model_type = cfg['model']['type'].lower()
-    model_cfg = cfg['model']
+def build_model(model_cfg):
+    model_type = model_cfg['type'].lower()
 
     if model_type == 'mlp':
         return MLP(
             input_dim=model_cfg['input_dim'],
-            hidden_dim=model_cfg['hidden_dim'],
+            hidden_dims=model_cfg['hidden_dims'],
             output_dim=model_cfg['output_dim'],
-            num_layers=model_cfg.get('num_layers', 2),
             dropout=model_cfg.get('dropout', 0.0),
         )
 
