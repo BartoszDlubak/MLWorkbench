@@ -5,7 +5,7 @@ from pathlib import Path
 
 from preprocess.preprocess import split_and_norm
 
-from .build import get_trainer
+from build import get_trainer
 
 
 def load_yaml(path):

@@ -1,9 +1,14 @@
+import pandas as pd
 import torch
 from torch.utils.data import Dataset, DataLoader
 
 
 class Dataset(Dataset):
     def __init__(self, X, y):
+        if isinstance(X, (pd.DataFrame, pd.Series)):
+            X = X.values
+        if y is not None and isinstance(y, (pd.DataFrame, pd.Series)):
+            y = y.values
         self.features = torch.tensor(X, dtype=torch.float32)
         self.labels = torch.tensor(y, dtype=torch.float32)
         
@@ -19,7 +24,8 @@ class TorchDataWrapper():
         self.batch_size = batch_size
         self.shuffle = shuffle
     
-    def wrap(self, X, y):
+    def __call__(self, X, y):
         dataset = Dataset(X,y)
         dataloader = DataLoader(dataset, self.batch_size, self.shuffle)
         return dataloader
+    

@@ -1,8 +1,8 @@
 
 # Torch
 from frameworks.torch.models.build import build_model
+from frameworks.torch.train import TorchTrainer
 from frameworks.torch.data_wrapper import TorchDataWrapper
-from frameworks.torch.data_wrappers.train import TorchTrainer
 
 # XGBoost
 from frameworks.xgboost.train import XGBTrainer
