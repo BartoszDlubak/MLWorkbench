@@ -12,7 +12,7 @@ class TorchTrainer():
         
         self.loss_fn = torch.nn.MSELoss()
         
-    def train(self, X_train, y_train, X_valid, y_valid, callbacks=None):
+    def train(self, X_train, X_valid, y_train, y_valid, callbacks=None):
         model = self.model
         train_loader = self.data_wrapper(X_train, y_train)
         valid_loader = self.data_wrapper(X_valid, y_valid)
@@ -40,7 +40,8 @@ class TorchTrainer():
         torch.save(model.state_dict(), self.save_path) 
         return train_losses
     
-    def evaluate(self, model, valid_loader):
+    def evaluate(self, valid_loader):
+        model = self.model
         tqdm_valid = tqdm(valid_loader, desc=f"Epoch {1:02d} [Train]", leave=False)
         loss = eval_base(model, tqdm_valid, self.loss_fn)
         return loss
@@ -48,7 +49,8 @@ class TorchTrainer():
     def get_loss(self, X_valid, y_valid):
         model = self.model
         valid_loader = self.data_wrapper(X_valid, y_valid)
-        loss = eval_base(model, valid_loader, self.loss_fn)
+        tqdm_valid = tqdm(valid_loader, desc=f"[Getting valid loss]", leave=True)
+        loss = eval_base(model, tqdm_valid, self.loss_fn)
         return loss
     
     def set_model(self, model):

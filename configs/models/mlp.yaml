@@ -13,6 +13,6 @@ train:
   lr: 1.0e-3
   weight_decay: 1.0e-5
   device: cpu
-  epochs: 10
+  epochs: 3
   save_path: 'saves/mlp.pkl'
   save_freq: 5

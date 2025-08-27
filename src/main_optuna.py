@@ -10,7 +10,7 @@ from tuning.optuna_configs import get_optuna_config
 
 study_name = 'study123'
 db_path = ''
-n_trials = 5
+n_trials = 2
 n_startup_trials=5
 n_warmup_steps=150
 
