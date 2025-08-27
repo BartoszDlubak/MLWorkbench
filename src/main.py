@@ -5,9 +5,7 @@ from pathlib import Path
 
 from preprocess.preprocess import split_and_norm
 
-from data_wrappers.build import build_data_wrapper
-from models.build import build_model
-from trainers.build import build_trainer
+from .build import get_trainer
 
 
 def load_yaml(path):
@@ -23,9 +21,7 @@ def load_experiment_config(path="configs/experiment.yaml"):
 
 # 0. Creating relevant objects
 preprocess_cfg, ml_cfg = load_experiment_config()
-data_wrapper = build_data_wrapper(ml_cfg['wrapper'])
-model = build_model(ml_cfg['model'])
-trainer = build_trainer(ml_cfg['train'])
+trainer = get_trainer(ml_cfg)
 
 # 1. Loading Data
 X_path = Path('data/tests/fake_data.parquet')
@@ -45,9 +41,6 @@ X_train, X_valid, y_train, y_valid = folds[0]
 # print('new: ')
 # print(X_train['col1'][0:10], X_train['col2'][0:10], X_train['col3'][0:10])
 
-# 3. Wrapping data
-train_data = data_wrapper.wrap(X_train.values, y_train.values)
-valid_data = data_wrapper.wrap(X_valid.values, y_valid.values)
 
 # 4. Training
-trainer.train(model, train_data, valid_data)
+trainer.train(X_train, X_valid, y_train, y_valid)

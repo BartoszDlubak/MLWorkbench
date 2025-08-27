@@ -1,5 +1,5 @@
+framework: torch
 wrapper:
-  type: torch
   shuffle: True
   batch_size: 4
 model:
@@ -10,7 +10,6 @@ model:
   num_layers: 3
   dropout: 0.0
 train:
-  type: torch
   lr: 1.0e-3
   weight_decay: 1.0e-5
   device: cpu
